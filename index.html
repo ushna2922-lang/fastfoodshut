@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
-    <title>Frydays - Fries, Burgers & Wraps | Faisalabad</title>
+    <title>Fast Foods Hut Lahore | Best Pizza, Burgers & Deals in Karim Park</title>
     <meta name="description"
-        content="Welcome to Frydays, Faisalabad. Your go-to spot for the best crispy fries, juicy burgers, and delicious wraps on Jail Rd.">
-    <meta name="keywords" content="Frydays Faisalabad, Best Burgers Faisalabad, Fries and Wraps, Fast Food Jail Road">
+        content="Welcome to Fast Foods Hut, Lahore. Your go-to spot for the best pizza, burgers, and delicious deals in Karim Park.">
+    <meta name="keywords" content="Fast Foods Hut Lahore, Best Pizza Lahore, Burgers Karim Park, Fast Food Deals">
 
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Frydays - Faisalabad's Best Fries, Burgers & Wraps">
+    <meta property="og:title" content="Fast Foods Hut Lahore | Best Pizza, Burgers & Deals in Karim Park">
     <meta property="og:description"
-        content="Experience the best fries, burgers, and wraps in Faisalabad at Frydays. Join us for a delicious culinary adventure.">
+        content="Experience the best pizza, burgers, and deals in Lahore at Fast Foods Hut. Join us for a delicious culinary adventure.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://frydays.com">
+    <meta property="og:url" content="https://fastfoodshut.com">
 
     <!-- Google Fonts -->
     <link
@@ -1053,7 +1053,7 @@
         const navLinks = document.querySelector('.nav-links');
 
 
-        let cart = JSON.parse(localStorage.getItem('frydaysCart')) || {};
+        let cart = JSON.parse(localStorage.getItem('fastfoodshutCart')) || {};
 
         // 2. Wrap everything else in a DOMContentLoaded event
         document.addEventListener('DOMContentLoaded', () => {
@@ -1127,7 +1127,7 @@
             cart[name].qty += change;
             if (cart[name].qty <= 0) delete cart[name];
 
-            localStorage.setItem('frydaysCart', JSON.stringify(cart));
+            localStorage.setItem('fastfoodshutCart', JSON.stringify(cart));
             renderCartUI();
 
             // Shake animation
@@ -1138,7 +1138,7 @@
             }
 
             const totalQty = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
-            document.title = totalQty > 0 ? `(${totalQty}) Frydays Order` : "Frydays | Fries, Burgers & Wraps";
+            document.title = totalQty > 0 ? `(${totalQty}) Fast Foods Hut Order` : "Fast Foods Hut | Pizza, Burgers & Deals";
         }
 
         function renderCartUI() {
@@ -1206,7 +1206,7 @@
             let subtotal = 0;
 
             // Use \n for the actual message, then encode the whole thing
-            let message = "Hi! I want to order from Frydays:\n\n";
+            let message = "Hi! I want to order from Fast Foods Hut:\n\n";
 
             items.forEach(([name, data]) => {
                 const itemTotal = data.price * data.qty;
@@ -1235,7 +1235,7 @@
 
             // Reset
             cart = {};
-            localStorage.removeItem('frydaysCart');
+            localStorage.removeItem('fastfoodshutCart');
             renderCartUI();
             toggleCart();
         }
@@ -1243,7 +1243,7 @@
         function clearCart() {
             if (confirm("Are you sure?")) {
                 cart = {};
-                localStorage.removeItem('frydaysCart');
+                localStorage.removeItem('fastfoodshutCart');
                 renderCartUI();
                 toggleCart();
             }
